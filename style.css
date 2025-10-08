@@ -5,7 +5,7 @@
     font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
 }
 body {
-    background-color: paleturquoise;
+    background-color: turquoise;
 }
 .container {
     font-size: 16px;
@@ -44,7 +44,7 @@ body {
     background-color: white;
 }
 #option-space button.active {
-    background-color: paleturquoise;
+    background-color: turquoise;
     border: 3px solid black;
     color: white;
 }
@@ -71,9 +71,29 @@ body {
 canvas {
     display: block;
     margin: auto;
-    border: 10px solid paleturquoise;
+    border: 10px solid turquoise;
     border-radius: 10px;
 }
 .hide {
     display: none;
+}
+#result-text h2 {
+    font-size: 1.8em;
+    text-align: center;
+}
+#result-text p {
+    font-size: 1.8em;
+    margin: 1em 0 2em 0;
+}
+#result-text span {
+    font-weight: 600;
+}
+#play-again-button {
+    font-size: 1.25em;
+    padding: 0.5em 1em;
+    background-color: turquoise;
+    border: 3px solid black;
+    color: white;
+    border-radius: 0.2em;
+    cursor: pointer;
 }
