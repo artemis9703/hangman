@@ -63,6 +63,19 @@ body {
     cursor: pointer;
 }
 #restart-space {
+    background-color: white;
+    position: absolute;
+    left: 0;
+    top : 0;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    border-radius: 0.6em;
+}
+#user-section {
     display: flex;
     justify-content: center;
     font-size: 1.8em;
@@ -82,7 +95,7 @@ canvas {
     text-align: center;
 }
 #result-text p {
-    font-size: 1.8em;
+    font-size: 1.25em;
     margin: 1em 0 2em 0;
 }
 #result-text span {
@@ -96,4 +109,10 @@ canvas {
     color: white;
     border-radius: 0.2em;
     cursor: pointer;
+}
+.win-msg {
+    color: palegreen;
+}
+.lose-msg {
+    color: palevioletred;
 }
