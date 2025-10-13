@@ -3,8 +3,9 @@ const optionsContainer = document.getElementById("option-space");
 const userInputSection = document.getElementById("user-section");
 const newGameContainer = document.getElementById("restart-space");
 const newGameButton = document.getElementById("play-again-button");
-const convas = document.getElementById("canvas");
+const canvas = document.getElementById("canvas");
 const resultText = document.getElementById("result-text");
+console.log("newGameContainer:", newGameContainer);
 
 let options = {
     coding: ["javascript", "python", "compile", "runtime", "github", "debugger", "library", "network", "syntax", "boolean", "function", "packet", "console", "virtual", "execute", "backend"],
@@ -17,10 +18,14 @@ let count = 0;
 let chosenWord = "";
 
 const displayOptions = () => {
-    optionsContainer.innerHTML += `<h3>pick a category</h3>`;
+    optionsContainer.innerHTML = `<h3>pick a category</h3>`;
     let buttonCon = document.createElement("div");
     for (let value in options) {
-        buttonCon.innerHTML += `<button class="options" onclick="generateWord('${value}')">${value}</button>`;
+        let btn = document.createElement("button");
+        btn.classList.add("options");
+        btn.innerText = value;
+        btn.onclick = () => generateWord(value);
+        buttonCon.appendChild(btn);
     }
     optionsContainer.appendChild(buttonCon);
 };
@@ -32,40 +37,57 @@ const blocker = () => {
         button.disabled = true;
     });
     letterButtons.forEach((button) => {
-        button.disabled.true;
+        button.disabled = true;
     });
     newGameContainer.classList.remove("hide");
 };
 
 const generateWord = (optionValue) => {
+    winCount = 0;
+    count = 0;
+
+    // Highlight category selected and disable others
     let optionsButtons = document.querySelectorAll(".options");
     optionsButtons.forEach((button) => {
         if (button.innerText.toLowerCase() === optionValue) {
             button.classList.add("active");
+        } else {
+            button.classList.remove("active");
+            button.disabled = true;
         }
-        button.disabled = true;
     });
+
     letterContainer.classList.remove("hide");
-    userInputSection.innerText = "";
+    let letterButtons = document.querySelectorAll(".letters");
+    letterButtons.forEach((btn) => (btn.disabled = false));
+
     let optionArray = options[optionValue];
-    chosenWord = optionArray[Math.floor(Math.random() * optionArray.length)];
-    chosenWord = chosenWord.toUpperCase();
+    chosenWord = optionArray[Math.floor(Math.random() * optionArray.length)].toUpperCase();
+
     let displayItem = chosenWord.replace(/./g, '<span class="dashes">_</span>');
     userInputSection.innerHTML = displayItem;
+
+    resultText.innerHTML = "";
+    newGameContainer.classList.add("hide");
 };
 
 const initializer = () => {
+    console.log("initializer called");
     winCount = 0;
     count = 0;
+    chosenWord = "";
+
     userInputSection.innerHTML = "";
     optionsContainer.innerHTML = "";
     letterContainer.classList.add("hide");
     newGameContainer.classList.add("hide");
     letterContainer.innerHTML = "";
+
     for (let i = 65; i < 91; i++) {
         let button = document.createElement("button");
         button.classList.add("letters");
         button.innerText = String.fromCharCode(i);
+        button.disabled = true;
         button.addEventListener("click", () => {
             let charArray = chosenWord.split("");
             let dashes = document.getElementsByClassName("dashes");
@@ -75,7 +97,7 @@ const initializer = () => {
                         dashes[index].innerText = char;
                         winCount += 1;
                         if (winCount == charArray.length) {
-                            resultText.innerHTML = `<h2 class='win-msg'>you win!</h2><p>the word was <span>%{chosenWord}</span></p>`;
+                            resultText.innerHTML = `<h2 class='win-msg'>you win!</h2><p>the word was <span>${chosenWord}</span></p>`;
                             blocker();
                         }
                     }
@@ -158,10 +180,13 @@ const drawMan = (count) => {
         case 6:
             rightLeg();
             break;
-            default:
+        default:
             break;
     }
 };
 
-newGameButton.addEventListener("click", initializer);
+newGameButton.addEventListener("click", () => {
+    initializer();
+});
+
 window.onload = initializer;
